@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_nmbrs_company_user,access_nmbrs_company,nmbrs.company,nmbrs_base.group_user,r,
+access_nmbrs_company_manager,access_nmbrs_company,nmbrs.company,nmbrs_base.group_manager,crud,
+rule_nmbrs_company,Nmbrs company multi-company,nmbrs.company,,crud,"[('company_id', 'in', company_ids + [False])]"

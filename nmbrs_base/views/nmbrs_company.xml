@@ -17,14 +17,14 @@
             </form>
         </field>
     </record>
-    <record id="view_nmbrs_company_tree" model="ir.ui.view">
+    <record id="view_nmbrs_company_list" model="ir.ui.view">
         <field name="model">nmbrs.company</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="nmbrs_id" />
                 <field name="name" />
                 <field name="company_id" groups="base.group_multi_company" />
-            </tree>
+            </list>
         </field>
     </record>
 </data>

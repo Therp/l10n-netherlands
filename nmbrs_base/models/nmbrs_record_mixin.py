@@ -21,7 +21,7 @@ class NmbrsRecordMixin(models.AbstractModel):
             [
                 (field_name, "=", record[field.nmbrs_name])
                 for field_name, field in self._fields.items()
-                if field.args.get("nmbrs_find")
+                if getattr(field, "nmbrs_find", False)
             ]
         )
 
@@ -30,7 +30,7 @@ class NmbrsRecordMixin(models.AbstractModel):
             {
                 field_name: record[field.nmbrs_name]
                 for field_name, field in self._fields.items()
-                if field.args.get("nmbrs_update")
+                if getattr(field, "nmbrs_update", False)
             }
         )
 
@@ -40,7 +40,7 @@ class NmbrsRecordMixin(models.AbstractModel):
                 {
                     field_name: record[field.nmbrs_name]
                     for field_name, field in self._fields.items()
-                    if field.args.get("nmbrs_create")
+                    if getattr(field, "nmbrs_create", False)
                 },
                 **extra_args,
             )

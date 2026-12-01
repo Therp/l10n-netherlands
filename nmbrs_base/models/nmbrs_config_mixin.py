@@ -3,7 +3,7 @@
 
 import zeep
 
-from odoo import _, fields, models
+from odoo import fields, models
 
 from ..helpers import raise_nmbrs_error
 
@@ -30,14 +30,9 @@ class NmbrsConfigMixin(models.AbstractModel):
 
     def _nmbrs_base_get_client(self, service):
         self.ensure_one()
-        cache_key = (self._name, self._nmbrs_base_get_client.__func__, self.id, service)
-        cached = self.env.registry._Registry__cache.get(cache_key)
-        if cached:
-            return cached
         api_host = (
             "api-sandbox.nmbrs.nl" if self.nmbrs_base_api_sandbox else "api.nmbrs.nl"
         )
-        # flake8 misunderstands the colon in the f-string
         client = zeep.Client(f"https://{api_host}/soap/v3/{service}.asmx?WSDL")
         client.set_default_soapheaders(
             {
@@ -48,7 +43,6 @@ class NmbrsConfigMixin(models.AbstractModel):
                 }
             }
         )
-        self.env.registry._Registry__cache[cache_key] = client
         return client
 
     def _action_nmbrs_base_fetch_master_data(self):
@@ -71,8 +65,8 @@ class NmbrsConfigMixin(models.AbstractModel):
 
         return {
             "type": "ir.actions.act_window",
-            "name": _("Created/updated Nmbrs companies"),
+            "name": self.env._("Created/updated Nmbrs companies"),
             "res_model": "nmbrs.company",
-            "views": [(False, "tree"), (False, "form")],
+            "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", records.ids)],
         }

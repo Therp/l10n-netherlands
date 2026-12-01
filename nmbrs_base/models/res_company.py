@@ -5,9 +5,10 @@ from odoo import models
 
 
 class ResCompany(models.Model):
-    _inherit = ["res.company", "nmbrs.config.mixin"]
+    _inherit = ("res.company", "nmbrs.config.mixin")
     _name = "res.company"
 
     def action_nmbrs_base_fetch_master_data(self):
-        self = self.with_context(default_company_id=self.id)
-        return super().action_nmbrs_base_fetch_master_data()
+        return super(
+            ResCompany, self.with_context(default_company_id=self.id)
+        ).action_nmbrs_base_fetch_master_data()

@@ -4,7 +4,7 @@
 {
     "name": "Nmbrs",
     "summary": "Base for Nmbrs integration in Odoo",
-    "version": "16.0.1.0.0",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "category": "Localization",
     "website": "https://github.com/OCA/l10n-netherlands",
@@ -17,9 +17,9 @@
     "data": [
         "data/res_country.xml",
         "security/nmbrs_base.xml",
-        "security/ir.model.access.csv",
         "views/res_config_settings.xml",
         "views/nmbrs_company.xml",
+        "security/ir.access.csv",
     ],
     "external_dependencies": {
         "python": [
