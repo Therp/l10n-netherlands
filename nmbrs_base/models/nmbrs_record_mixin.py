@@ -42,6 +42,6 @@ class NmbrsRecordMixin(models.AbstractModel):
                     for field_name, field in self._fields.items()
                     if field.args.get("nmbrs_create")
                 },
-                **extra_args
+                **extra_args,
             )
         )

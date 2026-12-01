@@ -38,9 +38,7 @@ class NmbrsConfigMixin(models.AbstractModel):
             "api-sandbox.nmbrs.nl" if self.nmbrs_base_api_sandbox else "api.nmbrs.nl"
         )
         # flake8 misunderstands the colon in the f-string
-        client = zeep.Client(
-            f"https://{api_host}/soap/v3/{service}.asmx?WSDL"  # noqa: E231
-        )
+        client = zeep.Client(f"https://{api_host}/soap/v3/{service}.asmx?WSDL")
         client.set_default_soapheaders(
             {
                 "AuthHeaderWithDomain": {

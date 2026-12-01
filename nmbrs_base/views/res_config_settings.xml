@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Hunki Enterprises BV
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0) -->
 <data>
@@ -16,9 +16,9 @@
                             <field name="nmbrs_base_api_domain" class="w-100" />
                             <div class="text-muted">
                                 You need to <a
-                                    href="https://support.nmbrs.com/hc/en-us/articles/360013305712-How-to-get-an-API-token-"
-                                    target="_blank"
-                                >create an access token</a> in Nmbrs to be able to use the integration
+                                href="https://support.nmbrs.com/hc/en-us/articles/360013305712-How-to-get-an-API-token-"
+                                target="_blank"
+                            >create an access token</a> in Nmbrs to be able to use the integration
                             </div>
                             <label for="nmbrs_base_api_username" class="w-100" />
                             <field name="nmbrs_base_api_username" class="w-100" />
@@ -29,8 +29,8 @@
                                 type="object"
                                 class="btn btn-link"
                             ><i
-                                    class="fa fa-fw o_button_icon fa-arrow-right"
-                                />Fetch Master Data</button>
+                                class="fa fa-fw o_button_icon fa-arrow-right"
+                            />Fetch Master Data</button>
                         </div>
                     </div>
                     <div class="col-12 col-lg-6 o_setting_box">
@@ -41,9 +41,9 @@
                             <label for="nmbrs_base_api_sandbox" />
                             <div class="text-muted">
                                 This allows you to test the integration with the <a
-                                    href="https://support.nmbrs.nl/hc/articles/204054506-Sandbox"
-                                    target="_blank"
-                                >sandbox</a> without affecting your production environment
+                                href="https://support.nmbrs.nl/hc/articles/204054506-Sandbox"
+                                target="_blank"
+                            >sandbox</a> without affecting your production environment
                             </div>
                         </div>
                     </div>
