@@ -28,9 +28,9 @@ class NmbrsAccountMatchMixin(models.AbstractModel):
             or model.search(
                 extra_domain
                 & (
-                    Domain("nmbrs_code", "like", f"{code} %")
-                    | Domain("nmbrs_code", "like", f"% {code}")
-                    | Domain("nmbrs_code", "like", f"% {code} %")
+                    Domain("nmbrs_code", "=like", f"{code} %")
+                    | Domain("nmbrs_code", "=like", f"% {code}")
+                    | Domain("nmbrs_code", "=like", f"% {code} %")
                 ),
                 limit=1,
             )
