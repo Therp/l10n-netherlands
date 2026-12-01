@@ -1,7 +1,7 @@
 # Copyright 2026 Hunki Enterprises BV
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0)
 
-from odoo import _, fields, models
+from odoo import fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.nmbrs_base.helpers import raise_nmbrs_error
@@ -35,7 +35,7 @@ class HrEmployee(models.Model):
 
     def _nmbrs_hr_push_validate(self):
         if not all(self.mapped("nmbrs_start_date")):
-            raise UserError(_("Start date is mandatory for push to Nmbrs"))
+            raise UserError(self.env._("Start date is mandatory for push to Nmbrs"))
 
     def _nmbrs_hr_to_employee_insert_kwargs(self):
         name_splits = self.name.split()
@@ -69,7 +69,7 @@ class HrEmployee(models.Model):
                 "divorced": "Duurz. Gescheiden",
                 "widower": "Weduwe/Weduwnaar",
             }.get(self.marital, "-"),
-            "Gender": self.gender if self.gender in ("male", "female") else "unknown",
+            "Gender": self.sex or "unknown",
             "TelephoneMobileWork": self.mobile_phone or None,
             "TelephoneWork": self.work_phone or None,
             "Birthday": self.birthday or None,

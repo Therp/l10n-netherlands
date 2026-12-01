@@ -4,7 +4,7 @@
 {
     "name": "Nmbrs (HR)",
     "summary": "HR integration for Nmbrs",
-    "version": "16.0.1.0.0",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "category": "Localization",
     "website": "https://github.com/OCA/l10n-netherlands",
