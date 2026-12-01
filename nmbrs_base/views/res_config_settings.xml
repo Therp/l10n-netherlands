@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Hunki Enterprises BV
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0) -->
+<data>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="integration" position="after">
+                <block
+                    title="Nmbrs Integration"
+                    name="nmbrs_base"
+                    groups="nmbrs_base.group_manager"
+                >
+                    <setting id="nmbrs_base_credentials" string="Credentials">
+                        <div class="text-muted">
+                            You need to <a
+                            href="https://support.nmbrs.com/hc/en-us/articles/360013305712-How-to-get-an-API-token-"
+                            target="_blank"
+                        >create an access token</a> in Nmbrs to be able to use the integration
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label
+                                    for="nmbrs_base_api_domain"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field name="nmbrs_base_api_domain" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="nmbrs_base_api_username"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field name="nmbrs_base_api_username" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="nmbrs_base_api_key"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field name="nmbrs_base_api_key" />
+                            </div>
+                            <button
+                                name="action_nmbrs_base_fetch_master_data"
+                                type="object"
+                                string="Fetch Master Data"
+                                icon="oi-arrow-right"
+                                class="btn-link"
+                            />
+                        </div>
+                    </setting>
+                    <setting id="nmbrs_base_sandbox">
+                        <field name="nmbrs_base_api_sandbox" />
+                        <div class="text-muted">
+                            This allows you to test the integration with the <a
+                            href="https://support.nmbrs.nl/hc/articles/204054506-Sandbox"
+                            target="_blank"
+                        >sandbox</a> without affecting your production environment
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</data>
