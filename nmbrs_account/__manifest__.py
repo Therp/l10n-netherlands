@@ -4,7 +4,7 @@
 {
     "name": "Nmbrs (Accounting)",
     "summary": "Accounting integration for Nmbrs",
-    "version": "16.0.1.0.0",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "category": "Localization",
     "website": "https://github.com/OCA/l10n-netherlands",
@@ -22,7 +22,6 @@
         "views/account_analytic_account.xml",
         "views/nmbrs_company.xml",
         "wizards/nmbrs_run_import_wizard.xml",
-        "security/ir.model.access.csv",
-        "security/nmbrs_account.xml",
+        "security/ir.access.csv",
     ],
 }

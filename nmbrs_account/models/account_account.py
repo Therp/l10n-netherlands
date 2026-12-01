@@ -5,5 +5,5 @@ from odoo import models
 
 
 class AccountAccount(models.Model):
-    _inherit = ["account.account", "nmbrs.account.match.mixin"]
+    _inherit = ("account.account", "nmbrs.account.match.mixin")
     _name = "account.account"

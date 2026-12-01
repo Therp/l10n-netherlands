@@ -17,26 +17,26 @@
             <group name="main" position="after">
                 <label for="nmbrs_run_ids" class="w-100" />
                 <field name="nmbrs_run_ids">
-                    <tree>
+                    <list>
                         <field name="name" />
                         <field name="nmbrs_number" />
                         <field name="nmbrs_is_locked" />
                         <field name="move_id" />
                         <button
-                            attrs="{'invisible': ['|', ('move_id', '!=', False), ('nmbrs_is_locked', '=', False)]}"
+                            invisible="move_id or not nmbrs_is_locked"
                             type="object"
                             name="action_import_move"
                             string="Import Journal Entry"
                             class="btn btn-link"
                         />
-                    </tree>
+                    </list>
                 </field>
                 <label for="nmbrs_costcenter_ids" class="w-100" />
                 <field name="nmbrs_costcenter_ids">
-                    <tree>
+                    <list>
                         <field name="name" />
                         <field name="nmbrs_code" />
-                    </tree>
+                    </list>
                 </field>
             </group>
         </field>

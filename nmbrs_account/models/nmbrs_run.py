@@ -59,9 +59,9 @@ class NmbrsRun(models.Model):
         journal_doc = etree.fromstring(journal_xml)
         move_vals_list = []
         for transaction_node in journal_doc:
-            date = datetime.datetime.strptime(
-                xpath_text(transaction_node, "./header/date"),
-                "%Y%m%d",
+            date_str = xpath_text(transaction_node, "./header/date")
+            date = datetime.date(
+                int(date_str[:4]), int(date_str[4:6]), int(date_str[6:8])
             )
             move_vals = {
                 "date": date,

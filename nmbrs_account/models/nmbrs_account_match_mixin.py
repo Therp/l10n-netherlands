@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0)
 
 from odoo import fields, models
-from odoo.osv.expression import AND
+from odoo.fields import Domain
 
 
 class NmbrsAccountMatchMixin(models.AbstractModel):
@@ -10,35 +10,29 @@ class NmbrsAccountMatchMixin(models.AbstractModel):
     _description = "A mixin to match account to Nmbrs account"
 
     nmbrs_code = fields.Char(
-        help="Fill in the code(s) of Nmbrs accounts you want to match with this account."
-        " Separate with spaces"
+        help="Fill in the code(s) of Nmbrs accounts you want to match with this"
+        " account. Separate with spaces"
     )
 
     def _find_from_nmbrs_code(
         self, code, nmbrs_record, journal_line_node, extra_domain=None
     ):
-        extra_domain = AND(
-            (extra_domain or [], [("company_id", "=", nmbrs_record.company_id.id)])
+        company = nmbrs_record.company_id
+        # account.account is multi-company and its code is company dependent
+        model = self.with_company(company)
+        extra_domain = Domain.AND(
+            [Domain(extra_domain or []), model._check_company_domain(company)]
         )
         return (
-            self.search(
-                AND(([("nmbrs_code", "=", code)], extra_domain)),
-                limit=1,
-            )
-            or self.search(
-                AND(
-                    (
-                        [
-                            "|",
-                            "|",
-                            ("nmbrs_code", "like", f"{code} %"),
-                            ("nmbrs_code", "like", f"% {code}"),
-                            ("nmbrs_code", "like", f"% {code} %"),
-                        ],
-                        extra_domain,
-                    )
+            model.search(extra_domain & Domain("nmbrs_code", "=", code), limit=1)
+            or model.search(
+                extra_domain
+                & (
+                    Domain("nmbrs_code", "like", f"{code} %")
+                    | Domain("nmbrs_code", "like", f"% {code}")
+                    | Domain("nmbrs_code", "like", f"% {code} %")
                 ),
                 limit=1,
             )
-            or self.search(AND(([("code", "=", code)], extra_domain)))
+            or model.search(extra_domain & Domain("code", "=", code))
         )

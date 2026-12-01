@@ -5,5 +5,5 @@ from odoo import models
 
 
 class AccountAnalyticAccount(models.Model):
-    _inherit = ["account.analytic.account", "nmbrs.account.match.mixin"]
+    _inherit = ("account.analytic.account", "nmbrs.account.match.mixin")
     _name = "account.analytic.account"
